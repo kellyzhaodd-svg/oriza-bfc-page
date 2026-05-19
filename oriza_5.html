@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#A8B89F">
+<title>Oriza · Today's Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --morandi-green-deep: #7A8A6E;
+    --morandi-green: #A8B89F;
+    --morandi-green-soft: #C5D0BC;
+    --morandi-green-mist: #DDE4D6;
+    --morandi-green-whisper: #EEF1EA;
+    --cream: #F7F5EE;
+    --cream-warm: #FAF8F1;
+    --paper: #FDFCF7;
+    --gold: #B8965A;
+    --gold-soft: #D4B47A;
+    --gold-deep: #9A7B45;
+    --ink: #3A3D35;
+    --ink-soft: #5C5F54;
+    --ink-whisper: #8A8C82;
+    --shadow-soft: 0 1px 2px rgba(122, 138, 110, 0.04), 0 8px 24px rgba(122, 138, 110, 0.08);
+    --shadow-card: 0 2px 8px rgba(122, 138, 110, 0.06), 0 20px 48px rgba(122, 138, 110, 0.12);
+    --shadow-deep: 0 4px 16px rgba(122, 138, 110, 0.08), 0 32px 64px rgba(122, 138, 110, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', 'Inter', serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(197, 208, 188, 0.45) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(221, 228, 214, 0.5) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(247, 245, 238, 1) 0%, rgba(238, 241, 234, 1) 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 20px 100px;
+    min-height: 100vh;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 8px 4px;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-orbit {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .brand-orbit svg {
+    width: 100%;
+    height: 100%;
+    animation: gentle-rotate 60s linear infinite;
+  }
+
+  @keyframes gentle-rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--gold-deep);
+    font-style: italic;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(184, 150, 90, 0.2);
+    background: rgba(253, 252, 247, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gold-deep);
+    transition: all 0.3s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--paper);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  /* ===== Greeting ===== */
+  .greeting {
+    text-align: center;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .greeting-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fade-up 1s 0.2s ease forwards;
+  }
+
+  .greeting-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    opacity: 0;
+    animation: fade-up 1s 0.4s ease forwards;
+  }
+
+  .greeting-title .accent {
+    font-style: italic;
+    color: var(--morandi-green-deep);
+  }
+
+  .greeting-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink-whisper);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fade-up 1s 0.6s ease forwards;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Tab Navigation ===== */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(168, 184, 159, 0.3);
+    background: rgba(253, 252, 247, 0.5);
+    backdrop-filter: blur(8px);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .tab:hover { background: var(--paper); border-color: var(--morandi-green); }
+
+  .tab.active {
+    background: var(--morandi-green-deep);
+    color: var(--cream);
+    border-color: var(--morandi-green-deep);
+  }
+
+  .tab .lock-icon { opacity: 0.5; font-size: 10px; }
+
+  /* ===== Card Section ===== */
+  .card-stage {
+    perspective: 1500px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .card-hint {
+    text-align: center;
+    margin-bottom: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fade-up 1s 0.8s ease forwards, gentle-pulse 3s 1.5s ease-in-out infinite;
+  }
+
+  @keyframes gentle-pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.5; }
+  }
+
+  .card-hint.hidden { display: none; }
+
+  .card-flipper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4.2;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-flipper.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Card Back (initial) */
+  .card-back {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(245, 240, 220, 0.5) 0%, transparent 50%),
+      linear-gradient(135deg, #8FA084 0%, #7A8A6E 50%, #6B7B5F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(184, 150, 90, 0.2);
+  }
+
+  .card-back-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 30%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.3) 0%, transparent 30%);
+  }
+
+  .card-back-inner {
+    position: relative;
+    text-align: center;
+    color: var(--cream);
+    z-index: 2;
+  }
+
+  .card-back-orbit {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-back-orbit svg {
+    width: 100%;
+    height: 100%;
+    animation: gentle-rotate 40s linear infinite;
+  }
+
+  .card-back-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 8px;
+  }
+
+  .card-back-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: rgba(247, 245, 238, 0.7);
+  }
+
+  .card-back-cn {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: rgba(247, 245, 238, 0.85);
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(184, 150, 90, 0.3);
+    position: relative;
+  }
+
+  /* Card Front (answer) */
+  .card-front {
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(238, 241, 234, 0.8) 0%, transparent 60%),
+      linear-gradient(180deg, var(--paper) 0%, var(--cream-warm) 100%);
+    transform: rotateY(180deg);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(168, 184, 159, 0.15);
+  }
+
+  .card-front-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .card-front-eyebrow::before,
+  .card-front-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin: 0 10px;
+    opacity: 0.5;
+  }
+
+  .card-front-answer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.4;
+    letter-spacing: 0.005em;
+    max-width: 92%;
+    padding: 0 4px;
+  }
+
+  .card-front-mark {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    opacity: 0.55;
+  }
+
+  /* Card actions */
+  .card-actions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+    padding: 0 8px;
+    opacity: 0;
+    animation: fade-up 1s 1s ease forwards;
+  }
+
+  .card-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .card-action:hover { color: var(--morandi-green-deep); background: rgba(168, 184, 159, 0.1); }
+
+  .card-action .action-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .card-action.locked .lock-badge {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 9px;
+    opacity: 0.6;
+  }
+
+  /* Quick prompts */
+  .prompts {
+    margin-top: 24px;
+    text-align: center;
+    opacity: 0;
+    animation: fade-up 1s 1.1s ease forwards;
+  }
+
+  .prompts-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .prompts-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .prompt-chip {
+    background: rgba(238, 241, 234, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(168, 184, 159, 0.35);
+    border-radius: 100px;
+    padding: 10px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.01em;
+  }
+
+  .prompt-chip:hover {
+    background: var(--morandi-green-deep);
+    color: var(--cream);
+    border-color: var(--morandi-green-deep);
+    transform: translateY(-1px);
+  }
+
+  /* ===== Music Player ===== */
+  .music-section {
+    margin-top: 32px;
+    background:
+      linear-gradient(135deg, rgba(253, 252, 247, 0.7) 0%, rgba(238, 241, 234, 0.7) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 150, 90, 0.15);
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .music-section::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(184, 150, 90, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .music-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .music-titles { flex: 1; min-width: 0; }
+
+  .music-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .music-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .music-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-whisper);
+    letter-spacing: 0.02em;
+  }
+
+  .music-quota {
+    background: rgba(184, 150, 90, 0.1);
+    border: 1px solid rgba(184, 150, 90, 0.2);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--gold-deep);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  /* Visualizer */
+  .visualizer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+
+  .vis-bar {
+    width: 3px;
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--morandi-green) 100%);
+    border-radius: 2px;
+    height: 6px;
+    transition: height 0.15s ease;
+  }
+
+  .visualizer.playing .vis-bar {
+    animation: vis-bounce 1.2s ease-in-out infinite;
+  }
+
+  .visualizer.playing .vis-bar:nth-child(2) { animation-delay: 0.1s; }
+  .visualizer.playing .vis-bar:nth-child(3) { animation-delay: 0.2s; }
+  .visualizer.playing .vis-bar:nth-child(4) { animation-delay: 0.3s; }
+  .visualizer.playing .vis-bar:nth-child(5) { animation-delay: 0.4s; }
+  .visualizer.playing .vis-bar:nth-child(6) { animation-delay: 0.5s; }
+  .visualizer.playing .vis-bar:nth-child(7) { animation-delay: 0.6s; }
+  .visualizer.playing .vis-bar:nth-child(8) { animation-delay: 0.7s; }
+  .visualizer.playing .vis-bar:nth-child(9) { animation-delay: 0.4s; }
+  .visualizer.playing .vis-bar:nth-child(10) { animation-delay: 0.3s; }
+  .visualizer.playing .vis-bar:nth-child(11) { animation-delay: 0.5s; }
+  .visualizer.playing .vis-bar:nth-child(12) { animation-delay: 0.2s; }
+  .visualizer.playing .vis-bar:nth-child(13) { animation-delay: 0.6s; }
+  .visualizer.playing .vis-bar:nth-child(14) { animation-delay: 0.1s; }
+  .visualizer.playing .vis-bar:nth-child(15) { animation-delay: 0.4s; }
+
+  @keyframes vis-bounce {
+    0%, 100% { height: 6px; }
+    50% { height: 32px; }
+  }
+
+  .music-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    color: var(--paper);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(184, 150, 90, 0.3);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .play-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(184, 150, 90, 0.4);
+  }
+
+  .play-btn:active { transform: scale(0.98); }
+
+  .play-btn svg { width: 20px; height: 20px; margin-left: 2px; }
+  .play-btn.playing svg { margin-left: 0; }
+
+  .progress-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: rgba(168, 184, 159, 0.25);
+    border-radius: 100px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--morandi-green) 0%, var(--gold) 100%);
+    width: 0%;
+    transition: width 0.1s linear;
+    border-radius: 100px;
+  }
+
+  .progress-time {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--ink-whisper);
+    letter-spacing: 0.05em;
+  }
+
+  .music-meta {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(168, 184, 159, 0.3);
+    display: flex;
+    gap: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--ink-whisper);
+    letter-spacing: 0.05em;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .meta-tag::before {
+    content: '◦';
+    color: var(--gold);
+  }
+
+  .meta-tag:first-child::before { content: ''; }
+
+  .generate-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(168, 184, 159, 0.15);
+    border: 1px solid rgba(168, 184, 159, 0.3);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--morandi-green-deep);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .generate-btn:hover {
+    background: var(--morandi-green-deep);
+    color: var(--cream);
+    border-color: var(--morandi-green-deep);
+  }
+
+  .generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ===== Energy Dimensions ===== */
+  .energy-section {
+    margin-top: 28px;
+    background: rgba(253, 252, 247, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 150, 90, 0.12);
+    border-radius: 20px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .energy-locked-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(247, 245, 238, 0.3) 0%, rgba(247, 245, 238, 0.85) 50%);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.4s ease;
+  }
+
+  .energy-locked-overlay.hidden { opacity: 0; pointer-events: none; }
+
+  .energy-locked-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+
+  .energy-locked-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  .unlock-btn {
+    padding: 10px 24px;
+    background: var(--morandi-green-deep);
+    color: var(--cream);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .unlock-btn:hover {
+    background: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .energy-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .energy-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .energy-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--ink-whisper);
+  }
+
+  .energy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .energy-card {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 16px 14px;
+    position: relative;
+    border: 1px solid rgba(168, 184, 159, 0.12);
+  }
+
+  .energy-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .energy-score-ring {
+    position: relative;
+    width: 46px;
+    height: 46px;
+  }
+
+  .energy-score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: rgba(0,0,0,0.06);
+    stroke-width: 3;
+  }
+
+  .ring-fg {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .energy-score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .energy-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .energy-card.love .energy-label { color: #C49AAB; }
+  .energy-card.love .ring-fg { stroke: #C49AAB; }
+  .energy-card.wealth .energy-label { color: var(--gold); }
+  .energy-card.wealth .ring-fg { stroke: var(--gold); }
+  .energy-card.social .energy-label { color: #8FA8B5; }
+  .energy-card.social .ring-fg { stroke: #8FA8B5; }
+  .energy-card.action .energy-label { color: var(--morandi-green-deep); }
+  .energy-card.action .ring-fg { stroke: var(--morandi-green-deep); }
+
+  .energy-message {
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+  }
+
+  .energy-footer {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(168, 184, 159, 0.3);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-whisper);
+    letter-spacing: 0.03em;
+  }
+
+  /* ===== NFC Badge ===== */
+  .nfc-badge {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(253, 252, 247, 0.5);
+    border-radius: 100px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-whisper);
+    letter-spacing: 0.08em;
+  }
+
+  .nfc-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--gold);
+  }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    box-shadow: var(--shadow-deep);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 1000;
+    pointer-events: none;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Modal ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 61, 53, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+  }
+
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--paper);
+    border-radius: 24px;
+    padding: 36px 28px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-deep);
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    border: 1px solid rgba(184, 150, 90, 0.15);
+  }
+
+  .modal-overlay.show .modal { transform: scale(1) translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--ink-whisper);
+    font-size: 20px;
+  }
+
+  .modal-orbit {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 18px;
+  }
+
+  .modal-orbit svg {
+    width: 100%;
+    height: 100%;
+    animation: gentle-rotate 30s linear infinite;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-whisper);
+    margin-bottom: 24px;
+    letter-spacing: 0.1em;
+  }
+
+  .modal-features {
+    text-align: left;
+    margin-bottom: 24px;
+    padding: 18px;
+    background: var(--morandi-green-whisper);
+    border-radius: 16px;
+  }
+
+  .modal-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .modal-feature:last-child { margin-bottom: 0; }
+
+  .modal-feature-icon {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .modal-cta {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 100%);
+    color: var(--paper);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 12px rgba(184, 150, 90, 0.3);
+  }
+
+  .modal-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(184, 150, 90, 0.4);
+  }
+
+  .modal-link {
+    background: none;
+    border: none;
+    color: var(--ink-whisper);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 380px) {
+    .container { padding: 20px 16px 80px; }
+    .greeting-title { font-size: 32px; }
+    .card-front-answer { font-size: 24px; }
+    .energy-grid { gap: 8px; }
+    .energy-card { padding: 14px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG Orbit logo template (reused) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="orbit-logo" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="0.8">
+        <ellipse cx="50" cy="50" rx="32" ry="32"/>
+        <ellipse cx="50" cy="50" rx="26" ry="32" transform="rotate(15 50 50)"/>
+        <ellipse cx="50" cy="50" rx="20" ry="32" transform="rotate(-15 50 50)"/>
+        <ellipse cx="50" cy="50" rx="14" ry="32" transform="rotate(30 50 50)"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="50" cy="22" r="2"/>
+        <circle cx="50" cy="36" r="2.5"/>
+        <circle cx="50" cy="50" r="3"/>
+        <circle cx="50" cy="64" r="2.5"/>
+        <circle cx="50" cy="78" r="2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-mark">
+      <div class="brand-orbit" style="color: var(--gold-deep)">
+        <svg><use href="#orbit-logo"/></svg>
+      </div>
+      <div class="brand-name">Oriza</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Profile" title="Profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Language" title="Language">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Greeting -->
+  <section class="greeting">
+    <div class="greeting-eyebrow">Today's Mirror</div>
+    <h1 class="greeting-title"><span class="accent">Oriza</span> is here</h1>
+    <div class="greeting-date" id="date-display">THU · MAY 15</div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" data-tab="journal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4v16h16V4z M4 8h16 M9 4v16"/>
+      </svg>
+      Journal
+    </button>
+    <button class="tab active" data-tab="reveal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/>
+      </svg>
+      Reveal Today's Energy
+    </button>
+    <button class="tab" data-tab="music">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 17V5l12-2v12"/>
+        <circle cx="6" cy="17" r="3"/>
+        <circle cx="18" cy="15" r="3"/>
+      </svg>
+      Healing Sound
+    </button>
+  </div>
+
+  <!-- Card hint -->
+  <div class="card-hint" id="card-hint">↓ Tap the card to reveal today's answer ↓</div>
+
+  <!-- Card -->
+  <div class="card-stage">
+    <div class="card-flipper" id="card-flipper">
+      <!-- Back -->
+      <div class="card-face card-back">
+        <div class="card-back-pattern"></div>
+        <div class="card-back-inner">
+          <div class="card-back-orbit" style="color: var(--gold-soft)">
+            <svg><use href="#orbit-logo"/></svg>
+          </div>
+          <div class="card-back-title">Oriza</div>
+          <div class="card-back-subtitle">THE ANSWER FINDS YOU</div>
+          <div class="card-back-cn">T A P · B R E A T H E</div>
+        </div>
+      </div>
+      <!-- Front -->
+      <div class="card-face card-front">
+        <div class="card-front-eyebrow">THE ORIZA ANSWER</div>
+        <div class="card-front-answer" id="answer-en">Something wants your attention. Not urgency — awareness. Look at what's been quietly underneath.</div>
+        <div class="card-front-mark" style="color: var(--gold)">
+          <svg><use href="#orbit-logo"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Actions -->
+  <div class="card-actions">
+    <button class="card-action" data-action="save">
+      <span class="action-icon">♡</span>
+      <span>Save</span>
+    </button>
+    <button class="card-action" data-action="journal">
+      <span class="action-icon">📖</span>
+      <span>Journal</span>
+    </button>
+    <button class="card-action" data-action="share">
+      <span class="action-icon">⌇</span>
+      <span>Share</span>
+    </button>
+    <button class="card-action" id="redraw-btn">
+      <span class="action-icon">⟲</span>
+      <span>Draw another</span>
+    </button>
+  </div>
+
+  <!-- Quick Prompts -->
+  <div class="prompts">
+    <div class="prompts-eyebrow">— ASK ORIZA —</div>
+    <div class="prompts-chips">
+      <button class="prompt-chip" data-prompt="focus">What should I focus on?</button>
+      <button class="prompt-chip" data-prompt="avoid">What am I avoiding?</button>
+    </div>
+  </div>
+
+  <!-- Music Player -->
+  <section class="music-section">
+    <div class="music-header">
+      <div class="music-titles">
+        <div class="music-eyebrow">Today's Healing</div>
+        <div class="music-title" id="music-title">Bamboo Stream</div>
+        <div class="music-subtitle" id="music-mood">Guqin · Xiao · Flowing water · Lifts your energy</div>
+      </div>
+      <div class="music-quota" id="music-quota">5 free uses</div>
+    </div>
+
+    <div class="visualizer" id="visualizer">
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+    </div>
+
+    <div class="music-controls">
+      <button class="play-btn" id="play-btn" aria-label="Play">
+        <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+      <div class="progress-section">
+        <div class="progress-track" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-time">
+          <span id="time-current">0:00</span>
+          <span id="time-total">3:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="music-meta">
+      <span class="meta-tag">Guqin</span>
+      <span class="meta-tag">Xiao Flute</span>
+      <span class="meta-tag">432 Hz</span>
+      <span class="meta-tag">Heart Chakra</span>
+    </div>
+
+    <button class="generate-btn" id="generate-btn">
+      ✦ Generate today's new healing sound ✦
+    </button>
+  </section>
+
+  <!-- Energy Dimensions -->
+  <section class="energy-section">
+    <div class="energy-header">
+      <div class="energy-title">Your Energy Today</div>
+      <div class="energy-subtitle">F O U R · M I R R O R S</div>
+    </div>
+
+    <div class="energy-grid">
+      <div class="energy-card love">
+        <div class="energy-card-header">
+          <div class="energy-score-ring">
+            <svg viewBox="0 0 46 46">
+              <circle class="ring-bg" cx="23" cy="23" r="20"/>
+              <circle class="ring-fg" cx="23" cy="23" r="20" stroke-dasharray="74 126"/>
+            </svg>
+            <div class="energy-score-value">59</div>
+          </div>
+          <div class="energy-label">LOVE</div>
+        </div>
+        <div class="energy-message">Strong feelings often reveal hidden truths. Name what you're feeling.</div>
+      </div>
+
+      <div class="energy-card wealth">
+        <div class="energy-card-header">
+          <div class="energy-score-ring">
+            <svg viewBox="0 0 46 46">
+              <circle class="ring-bg" cx="23" cy="23" r="20"/>
+              <circle class="ring-fg" cx="23" cy="23" r="20" stroke-dasharray="102 126"/>
+            </svg>
+            <div class="energy-score-value">81</div>
+          </div>
+          <div class="energy-label">WEALTH</div>
+        </div>
+        <div class="energy-message">Opportunities rarely arrive loudly. Stay attentive.</div>
+      </div>
+
+      <div class="energy-card social">
+        <div class="energy-card-header">
+          <div class="energy-score-ring">
+            <svg viewBox="0 0 46 46">
+              <circle class="ring-bg" cx="23" cy="23" r="20"/>
+              <circle class="ring-fg" cx="23" cy="23" r="20" stroke-dasharray="88 126"/>
+            </svg>
+            <div class="energy-score-value">70</div>
+          </div>
+          <div class="energy-label">SOCIAL</div>
+        </div>
+        <div class="energy-message">Listening reveals more than speaking. Listen carefully before responding.</div>
+      </div>
+
+      <div class="energy-card action">
+        <div class="energy-card-header">
+          <div class="energy-score-ring">
+            <svg viewBox="0 0 46 46">
+              <circle class="ring-bg" cx="23" cy="23" r="20"/>
+              <circle class="ring-fg" cx="23" cy="23" r="20" stroke-dasharray="86 126"/>
+            </svg>
+            <div class="energy-score-value">68</div>
+          </div>
+          <div class="energy-label">ACTION</div>
+        </div>
+        <div class="energy-message">Completion creates momentum. Finish one thing today.</div>
+      </div>
+    </div>
+
+    <div class="energy-footer">Energy shifts each day · return tomorrow for a new map</div>
+  </section>
+
+  <!-- NFC Badge -->
+  <div class="nfc-badge">
+    <svg class="nfc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M4 6c4 0 8 3 8 6s-4 6-8 6"/>
+      <path d="M8 8c2 0 4 1.5 4 4s-2 4-4 4"/>
+      <path d="M12 10c1 0 2 1 2 2s-1 2-2 2"/>
+      <circle cx="18" cy="12" r="1.5"/>
+    </svg>
+    Tap · Reveal · Powered by NFC
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Paywall Modal -->
+<div class="modal-overlay" id="paywall-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    <div class="modal-orbit" style="color: var(--gold)">
+      <svg><use href="#orbit-logo"/></svg>
+    </div>
+    <div class="modal-title">The Full Oriza</div>
+    <div class="modal-subtitle">First Month Free</div>
+    <div class="modal-features">
+      <div class="modal-feature">
+        <span class="modal-feature-icon">✦</span>
+        <span>Unlimited daily answers &amp; deeper readings</span>
+      </div>
+      <div class="modal-feature">
+        <span class="modal-feature-icon">✦</span>
+        <span>AI-generated healing sound, fresh every day</span>
+      </div>
+      <div class="modal-feature">
+        <span class="modal-feature-icon">✦</span>
+        <span>Four-dimensional energy map · Save · Journal · Share</span>
+      </div>
+    </div>
+    <button class="modal-cta" id="modal-cta">Start Free Trial</button>
+    <button class="modal-link" id="modal-skip">Maybe later</button>
+  </div>
+</div>
+
+<script>
+  // ============ DATA ============
+  // `sub` is the supporting line shown beneath the main answer.
+  const answers = [
+    { main: "Something wants your attention.", sub: "Not urgency — awareness. Look at what's been underneath." },
+    { main: "The way through is slower than you think.", sub: "Pace is a kind of wisdom. Trust the unfolding." },
+    { main: "Listen to what tires you.", sub: "Exhaustion often carries a message. What is it whispering?" },
+    { main: "You already know.", sub: "The doubt is the last veil. Trust what surfaced first." },
+    { main: "Soften, don't sharpen.", sub: "Force creates resistance. Yielding finds the opening." },
+    { main: "The smallest yes is enough.", sub: "Begin with one breath, one step, one quiet decision." },
+    { main: "Return to the breath beneath the breath.", sub: "Beneath thinking, there is knowing. Beneath knowing, there is being." },
+    { main: "What you avoid is asking to be met.", sub: "Not to be conquered — to be seen. With kindness." },
+    { main: "Today asks for less, not more.", sub: "Subtraction is a sacred practice. What can be released?" },
+    { main: "Trust the timing that isn't yours.", sub: "Some things ripen in their own season. Wait gracefully." },
+    { main: "There is wisdom in the wandering.", sub: "Not all who pause are lost. Sometimes pausing is the path." },
+    { main: "The door you knock on is already opening.", sub: "Faith is felt before it is proven. Keep walking gently." },
+    { main: "Your softness is not your weakness.", sub: "Water shapes stone. Tenderness moves mountains." },
+    { main: "Hold the question, not the answer.", sub: "Living questions guide better than borrowed answers." },
+    { main: "The light is already inside.", sub: "You are not seeking — you are remembering. Come home." }
+  ];
+
+  const musicTracks = [
+    { title: "Bamboo Stream", mood: "Guqin · Xiao · Flowing water · Lifts your energy", tags: ["Guqin", "Xiao Flute", "432 Hz", "Heart Chakra"] },
+    { title: "Distant Mountains", mood: "Guzheng · Wind · Wood block · Settle into now", tags: ["Guzheng", "Wind Chimes", "528 Hz", "Crown Chakra"] },
+    { title: "Moon in Empty Valley", mood: "Shakuhachi · Singing bowls · Deep stillness", tags: ["Shakuhachi", "Bell Chime", "396 Hz", "Root Chakra"] },
+    { title: "A Cup of Tea", mood: "Erhu · Rain · Marimba · Release anxiety", tags: ["Erhu", "Rainfall", "639 Hz", "Heart Chakra"] },
+    { title: "Morning Mist", mood: "Pipa · Birdsong · Lift focus and clarity", tags: ["Pipa", "Birdsong", "741 Hz", "Throat Chakra"] },
+    { title: "The Way Home", mood: "Guqin · Singing bowls · Release exhaustion", tags: ["Guqin", "Sound Bowl", "417 Hz", "Sacral Chakra"] },
+    { title: "Plum Shadow", mood: "Dizi · Marimba · Quiet winter healing", tags: ["Dizi", "Cedar Hum", "528 Hz", "Heart Chakra"] }
+  ];
+
+  // ============ STATE ============
+  // Trial mode: all features unlocked, generous usage cap
+  let state = {
+    isFlipped: false,
+    freeUses: 99,
+    isPlaying: false,
+    currentAnswer: 0,
+    currentTrack: 0,
+    audioContext: null,
+    audioNodes: null,
+    musicTimer: null,
+    progress: 0,
+    duration: 180 // 3:00
+  };
+
+  // ============ INIT ============
+  function init() {
+    setDate();
+    pickDailyAnswer();
+    pickDailyTrack();
+    updateQuotaDisplay();
+    bindEvents();
+  }
+
+  function setDate() {
+    const d = new Date();
+    const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    document.getElementById('date-display').textContent =
+      `${days[d.getDay()]} · ${months[d.getMonth()]} ${d.getDate()}`;
+  }
+
+  function pickDailyAnswer() {
+    // Daily seed based on date — same answer all day
+    const d = new Date();
+    const seed = d.getFullYear() * 10000 + (d.getMonth()+1) * 100 + d.getDate();
+    state.currentAnswer = seed % answers.length;
+    renderAnswer();
+  }
+
+  function pickDailyTrack() {
+    const d = new Date();
+    const seed = d.getFullYear() * 10000 + (d.getMonth()+1) * 100 + d.getDate();
+    state.currentTrack = seed % musicTracks.length;
+    renderTrack();
+  }
+
+  function renderAnswer() {
+    const a = answers[state.currentAnswer];
+    // Concatenate main + sub into a single rich passage on the card front
+    document.getElementById('answer-en').textContent = a.main + ' ' + a.sub;
+  }
+
+  function renderTrack() {
+    const t = musicTracks[state.currentTrack];
+    document.getElementById('music-title').textContent = t.title;
+    document.getElementById('music-mood').textContent = t.mood;
+    const metaEl = document.querySelector('.music-meta');
+    metaEl.innerHTML = t.tags.map(tag => `<span class="meta-tag">${tag}</span>`).join('');
+  }
+
+  function updateQuotaDisplay() {
+    const el = document.getElementById('music-quota');
+    el.textContent = 'Trial · Full Access';
+    el.style.background = 'rgba(184, 150, 90, 0.12)';
+    el.style.color = 'var(--gold-deep)';
+  }
+
+  // ============ EVENTS ============
+  function bindEvents() {
+    // Card flip
+    const flipper = document.getElementById('card-flipper');
+    flipper.addEventListener('click', toggleFlip);
+
+    // Redraw
+    document.getElementById('redraw-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      redrawAnswer();
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => handleTabClick(tab));
+    });
+
+    // Card action buttons — Trial mode: all functional
+    document.querySelectorAll('.card-action[data-action]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleCardAction(btn.dataset.action);
+      });
+    });
+
+    // Quick prompt chips
+    document.querySelectorAll('.prompt-chip').forEach(chip => {
+      chip.addEventListener('click', () => handlePrompt(chip.dataset.prompt));
+    });
+
+    // Music
+    document.getElementById('play-btn').addEventListener('click', togglePlay);
+    document.getElementById('generate-btn').addEventListener('click', generateNewMusic);
+    document.getElementById('progress-track').addEventListener('click', seekMusic);
+
+    // Modal
+    document.getElementById('modal-close').addEventListener('click', hidePaywall);
+    document.getElementById('modal-skip').addEventListener('click', hidePaywall);
+    document.getElementById('modal-cta').addEventListener('click', () => {
+      hidePaywall();
+      showToast('✦ Thank you — taking you to checkout…');
+    });
+    document.getElementById('paywall-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'paywall-modal') hidePaywall();
+    });
+  }
+
+  function toggleFlip() {
+    state.isFlipped = !state.isFlipped;
+    const flipper = document.getElementById('card-flipper');
+    const hint = document.getElementById('card-hint');
+    flipper.classList.toggle('flipped', state.isFlipped);
+    if (state.isFlipped) {
+      hint.classList.add('hidden');
+    } else {
+      hint.classList.remove('hidden');
+    }
+  }
+
+  function redrawAnswer() {
+    // Pick a different random answer
+    let next;
+    do {
+      next = Math.floor(Math.random() * answers.length);
+    } while (next === state.currentAnswer && answers.length > 1);
+    state.currentAnswer = next;
+
+    // Smooth swap: flip back, then forward with new answer
+    const flipper = document.getElementById('card-flipper');
+    flipper.classList.remove('flipped');
+    state.isFlipped = false;
+    document.getElementById('card-hint').classList.remove('hidden');
+    setTimeout(() => {
+      renderAnswer();
+      setTimeout(() => {
+        flipper.classList.add('flipped');
+        state.isFlipped = true;
+        document.getElementById('card-hint').classList.add('hidden');
+      }, 200);
+    }, 700);
+  }
+
+  function handleTabClick(tab) {
+    const tabType = tab.dataset.tab;
+    if (tab.classList.contains('active')) return;
+
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    if (tabType === 'music') {
+      document.querySelector('.music-section').scrollIntoView({behavior:'smooth', block:'center'});
+    } else if (tabType === 'reveal') {
+      document.querySelector('.card-stage').scrollIntoView({behavior:'smooth', block:'center'});
+    } else if (tabType === 'journal') {
+      showToast('✦ Journal · Trial mode');
+    }
+  }
+
+  // ============ Trial action handlers ============
+  function handleCardAction(action) {
+    const answer = answers[state.currentAnswer].main;
+    if (action === 'save') {
+      showToast('♡ Saved to your reflections');
+    } else if (action === 'journal') {
+      showToast('📖 Opening journal · Trial mode');
+    } else if (action === 'share') {
+      // Try native share if available
+      if (navigator.share) {
+        navigator.share({
+          title: 'Oriza · The Answer for this moment',
+          text: '"' + answer + '"\n\n— via Oriza'
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText('"' + answer + '" — Oriza');
+        showToast('⌇ Copied to clipboard');
+      }
+    }
+  }
+
+  function handlePrompt(prompt) {
+    let pool;
+    if (prompt === 'focus') {
+      pool = [
+        "Focus on the conversation you've been postponing.",
+        "Focus on completing what's already 80% done.",
+        "Focus on listening — to your body, to silence, to others.",
+        "Focus on what brings you back to yourself today.",
+        "Focus on the small, kind, repeatable act."
+      ];
+    } else {
+      pool = [
+        "You're avoiding feeling, not the situation.",
+        "You're avoiding rest, calling it productivity.",
+        "You're avoiding a conversation that wants softness.",
+        "You're avoiding looking — not facing — what already shifted.",
+        "You're avoiding asking for what you actually need."
+      ];
+    }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    document.getElementById('answer-en').textContent = pick;
+
+    // Ensure card is flipped to show the answer
+    const flipper = document.getElementById('card-flipper');
+    if (!state.isFlipped) {
+      state.isFlipped = true;
+      flipper.classList.add('flipped');
+      document.getElementById('card-hint').classList.add('hidden');
+    }
+    // Scroll to card
+    document.querySelector('.card-stage').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // ============ MUSIC ============
+  function initAudio() {
+    if (state.audioContext) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      state.audioContext = new AC();
+    } catch(e) {
+      console.warn('Audio not supported');
+    }
+  }
+
+  function startAmbient() {
+    initAudio();
+    const ctx = state.audioContext;
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = 0;
+    masterGain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 1.2);
+    masterGain.connect(ctx.destination);
+
+    // Soft pad — two detuned sine oscillators (mimicking guqin sustain)
+    const pad1 = ctx.createOscillator();
+    pad1.type = 'sine';
+    pad1.frequency.value = 220; // A3
+    const pad2 = ctx.createOscillator();
+    pad2.type = 'sine';
+    pad2.frequency.value = 329.63; // E4
+    const pad3 = ctx.createOscillator();
+    pad3.type = 'sine';
+    pad3.frequency.value = 440; // A4
+
+    const padGain = ctx.createGain();
+    padGain.gain.value = 0.35;
+
+    // Slow LFO for breath-like motion
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.15;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.08;
+    lfo.connect(lfoGain).connect(padGain.gain);
+
+    // Filter for softness
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 1200;
+    filter.Q.value = 0.8;
+
+    pad1.connect(padGain);
+    pad2.connect(padGain);
+    pad3.connect(padGain);
+    padGain.connect(filter).connect(masterGain);
+
+    pad1.start();
+    pad2.start();
+    pad3.start();
+    lfo.start();
+
+    // Pluck "guqin" notes scheduled periodically
+    const pentatonic = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+    function pluck(time, freq) {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, time);
+      g.gain.linearRampToValueAtTime(0.18, time + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, time + 2.5);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 2000;
+      osc.connect(lp).connect(g).connect(masterGain);
+      osc.start(time);
+      osc.stop(time + 2.6);
+    }
+
+    // Schedule plucks
+    let beat = 0;
+    state.musicTimer = setInterval(() => {
+      if (!state.isPlaying || !state.audioContext) return;
+      const t = ctx.currentTime + 0.05;
+      // Occasionally pluck a note
+      if (Math.random() > 0.4) {
+        const freq = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+        pluck(t, freq);
+      }
+      beat++;
+    }, 1100);
+
+    state.audioNodes = { masterGain, oscillators: [pad1, pad2, pad3, lfo] };
+  }
+
+  function stopAmbient() {
+    if (state.musicTimer) {
+      clearInterval(state.musicTimer);
+      state.musicTimer = null;
+    }
+    if (state.audioNodes && state.audioContext) {
+      const { masterGain, oscillators } = state.audioNodes;
+      const t = state.audioContext.currentTime;
+      try {
+        masterGain.gain.linearRampToValueAtTime(0, t + 0.5);
+        oscillators.forEach(o => {
+          try { o.stop(t + 0.6); } catch(e) {}
+        });
+      } catch(e) {}
+      state.audioNodes = null;
+    }
+  }
+
+  function togglePlay() {
+    state.isPlaying = !state.isPlaying;
+    const btn = document.getElementById('play-btn');
+    const icon = document.getElementById('play-icon');
+    const vis = document.getElementById('visualizer');
+
+    if (state.isPlaying) {
+      btn.classList.add('playing');
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+      vis.classList.add('playing');
+      startAmbient();
+      startProgress();
+    } else {
+      btn.classList.remove('playing');
+      icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      vis.classList.remove('playing');
+      stopAmbient();
+      stopProgress();
+    }
+  }
+
+  let progressTimer = null;
+  function startProgress() {
+    progressTimer = setInterval(() => {
+      state.progress += 0.5;
+      if (state.progress >= state.duration) {
+        state.progress = 0;
+        togglePlay(); // auto stop at end
+      }
+      updateProgress();
+    }, 500);
+  }
+
+  function stopProgress() {
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+  }
+
+  function updateProgress() {
+    const pct = (state.progress / state.duration) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('time-current').textContent = formatTime(state.progress);
+    document.getElementById('time-total').textContent = formatTime(state.duration);
+  }
+
+  function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+  }
+
+  function seekMusic(e) {
+    const track = e.currentTarget;
+    const rect = track.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    state.progress = state.duration * pct;
+    updateProgress();
+  }
+
+  function generateNewMusic() {
+    const btn = document.getElementById('generate-btn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '✦ Composing your energy frequencies… ✦';
+
+    // Stop current
+    if (state.isPlaying) togglePlay();
+    state.progress = 0;
+    updateProgress();
+
+    setTimeout(() => {
+      // Pick a different random track
+      let next;
+      do {
+        next = Math.floor(Math.random() * musicTracks.length);
+      } while (next === state.currentTrack && musicTracks.length > 1);
+      state.currentTrack = next;
+      renderTrack();
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+      showToast('✦ New healing sound is here · tap play to listen');
+    }, 1800);
+  }
+
+  // ============ MODAL & TOAST ============
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  function showPaywall() {
+    document.getElementById('paywall-modal').classList.add('show');
+  }
+
+  function hidePaywall() {
+    document.getElementById('paywall-modal').classList.remove('show');
+  }
+
+  // ============ START ============
+  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState !== 'loading') init();
+</script>
+
+</body>
+</html>
